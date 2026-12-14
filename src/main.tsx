@@ -2,6 +2,9 @@ import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import './index.css'
+import { installR2Fallback } from './lib/img'
+
+installR2Fallback()
 
 // One-time reset to the new light default: anyone who had "dark" or
 // "system" saved from before starts in light; they can switch back from the
