@@ -60,8 +60,8 @@ export default function IsAirbnbLegalInGoa() {
       <div className="space-y-6">
         <div className="rounded-2xl border border-ember/30 bg-ember/5 p-6">
           <p className="text-sm text-muted-foreground">
-            <strong className="text-foreground">Short answer: yes, Airbnb is legal in Goa,</strong> but only for registered
-            properties. Any home, villa, homestay or apartment rented to tourists must be registered with the Goa Department of
+            <strong className="text-foreground">Is Airbnb legal in Goa? Yes, but only for registered properties.</strong> Any
+            home, villa, homestay or apartment rented to tourists must be registered with the Goa Department of
             Tourism, and since January 2026 the registration number has to be shown on the listing. Unregistered listings can be
             removed, and the department has warned unregistered operators of closure and legal action. For guests, booking an
             Airbnb in Goa is completely legal.
@@ -69,7 +69,7 @@ export default function IsAirbnbLegalInGoa() {
         </div>
 
         <p>
-          "Is Airbnb legal in Goa?" gets asked a lot, usually after someone reads about a crackdown. The confusion is
+          This question gets asked a lot, usually after someone reads about a crackdown. The confusion is
           understandable. Goa hasn't banned Airbnb. What it has done is start enforcing a registration rule that has existed
           since the 1980s. This page answers the question directly, for hosts and for guests, with links to the detail.
         </p>
