@@ -6,6 +6,10 @@ import { Link } from "react-router-dom";
 
 const post = blogPosts.find((p) => p.slug === "goa-airbnb-registration-rules")!;
 
+// Bump both whenever the guide is re-checked against the official sources below.
+const LAST_UPDATED_ISO = "2026-05";
+const LAST_UPDATED_LABEL = "May 2026";
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -102,10 +106,25 @@ export default function GoaAirbnbRegistrationRules() {
       extraJsonLd={faqJsonLd}
     >
       <div className="space-y-6">
+        <p className="text-sm text-muted-foreground">
+          Last updated: <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_LABEL}</time>
+        </p>
+
         <div className="rounded-2xl border border-ember/30 bg-ember/5 p-6">
           <p className="text-sm text-muted-foreground">
             <strong className="text-foreground">Quick answer:</strong> since an administrative order dated 13 January 2026, every short-term rental host in Goa must display their tourism registration number on their listing itself, not just hold one on file. Airbnb, Booking.com and Wayzyy can all be told by the Goa Tourism Department to pull a listing that doesn't comply. Registration itself isn't new - it's required under the Goa Registration of Tourist Trade Rules, 1985 - but enforcement just got a lot more visible.
           </p>
+        </div>
+
+        <div className="rounded-2xl border border-border bg-card p-6">
+          <h2 className="font-display text-lg text-foreground mb-3">At a glance</h2>
+          <ul className="list-disc pl-6 space-y-1 text-sm text-muted-foreground">
+            <li>Who: homestays, B&amp;Bs, villas and rented apartments fall under Category D.</li>
+            <li>Where: the Goa Online portal (goaonline.gov.in), using Form XXIII.</li>
+            <li>Time: the Department of Tourism says up to 90 days, so apply early.</li>
+            <li>Cost: ₹1,000 a year for most Homestay or B&amp;B registrations, plus a variable Fire NOC fee.</li>
+            <li>Ongoing: the registration number on every listing, and Form XI by the 5th of each month.</li>
+          </ul>
         </div>
 
         <h2 className="font-display text-2xl text-foreground mt-8">What actually changed</h2>
@@ -195,6 +214,34 @@ export default function GoaAirbnbRegistrationRules() {
             Goa Host's Compliance Checklist
           </Link>
           . Start there, and start before you need to, given the 90-day runway.
+        </p>
+
+        <h2 className="font-display text-2xl text-foreground mt-8">Official sources</h2>
+        <p>
+          Fees, forms and timelines can be revised, so check them against the official sites before you apply:
+        </p>
+        <ul className="list-disc pl-6 space-y-2">
+          <li>
+            <a href="https://goaonline.gov.in" target="_blank" rel="noopener noreferrer" className="text-ember hover:underline">
+              Goa Online portal
+            </a>{" "}
+            - where the tourism registration application is filed.
+          </li>
+          <li>
+            <a href="https://goatourism.gov.in" target="_blank" rel="noopener noreferrer" className="text-ember hover:underline">
+              Goa Department of Tourism
+            </a>{" "}
+            - notices, orders and contact details.
+          </li>
+          <li>
+            <a href="https://www.gst.gov.in" target="_blank" rel="noopener noreferrer" className="text-ember hover:underline">
+              GST portal
+            </a>{" "}
+            - for the ₹20 lakh GST registration threshold.
+          </li>
+        </ul>
+        <p className="text-sm text-muted-foreground">
+          Last reviewed: <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_LABEL}</time>. This guide isn't legal advice.
         </p>
       </div>
 

@@ -7,6 +7,10 @@ const post = blogPosts.find((p) => p.slug === "form-c-foreign-guests-airbnb-host
 
 const ext = "text-ember hover:underline";
 
+// Bump both whenever the guide is re-checked against the official sources below.
+const LAST_UPDATED_ISO = "2026-05";
+const LAST_UPDATED_LABEL = "May 2026";
+
 const faqs = [
   {
     q: "What is Form C?",
@@ -76,6 +80,10 @@ export default function FormCForeignGuestsGoa() {
       extraJsonLd={[faqJsonLd, howToJsonLd]}
     >
       <div className="space-y-6">
+        <p className="text-sm text-muted-foreground">
+          Last updated: <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_LABEL}</time>
+        </p>
+
         <div className="rounded-2xl border border-ember/30 bg-ember/5 p-6">
           <p className="text-sm text-muted-foreground">
             <strong className="text-foreground">Quick answer:</strong> if a foreign national stays at your Goa villa,
@@ -85,6 +93,17 @@ export default function FormCForeignGuestsGoa() {
             register once on the Bureau of Immigration's e-FRRO system (indianfrro.gov.in), and home owners can activate their
             login with an OTP instead of visiting the FRRO.
           </p>
+        </div>
+
+        <div className="rounded-2xl border border-border bg-card p-6">
+          <h2 className="font-display text-lg text-foreground mb-3">At a glance</h2>
+          <ul className="list-disc pl-6 space-y-1 text-sm text-muted-foreground">
+            <li>Who: every host with a foreign guest, including guests with OCI cards. Indian-passport NRIs are not covered.</li>
+            <li>When: within 24 hours of arrival, and record the departure within 24 hours of check-out.</li>
+            <li>Where: the Bureau of Immigration's e-FRRO system at indianfrro.gov.in.</li>
+            <li>Penalty: ₹50,000 per case per the Goa government's December 2025 notice.</li>
+            <li>Separate from the monthly TIME (Form XI) filing, which hosts with foreign guests also need.</li>
+          </ul>
         </div>
 
         <p>
@@ -287,9 +306,27 @@ export default function FormCForeignGuestsGoa() {
           </Link>
           .
         </p>
+
+        <h2 className="font-display text-2xl text-foreground mt-8">Official sources</h2>
+        <ul className="list-disc pl-6 space-y-2">
+          <li>
+            <a href="https://indianfrro.gov.in" target="_blank" rel="noopener noreferrer" className={ext}>
+              e-FRRO (indianfrro.gov.in)
+            </a>{" "}
+            - accommodation provider registration and Form C filing.
+          </li>
+          <li>
+            <a href="https://boi.gov.in" target="_blank" rel="noopener noreferrer" className={ext}>
+              Bureau of Immigration (boi.gov.in)
+            </a>{" "}
+            - the main site referred to in the Goa government's December 2025 notice.
+          </li>
+        </ul>
+
         <p className="text-sm text-muted-foreground">
           This guide explains the rules as published. It isn't legal advice. Requirements can vary by FRRO office, so check
-          with Goa's FRRO if your situation is unusual.
+          with Goa's FRRO if your situation is unusual. Last reviewed:{" "}
+          <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_LABEL}</time>.
         </p>
       </div>
 
