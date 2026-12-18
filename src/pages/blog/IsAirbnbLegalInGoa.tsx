@@ -7,6 +7,10 @@ const post = blogPosts.find((p) => p.slug === "is-airbnb-legal-in-goa")!;
 
 const ext = "text-ember hover:underline";
 
+// Bump both whenever the guide is re-checked against the official sources below.
+const LAST_UPDATED_ISO = "2026-05";
+const LAST_UPDATED_LABEL = "May 2026";
+
 const faqs = [
   {
     q: "Is Airbnb legal in Goa?",
@@ -58,6 +62,10 @@ export default function IsAirbnbLegalInGoa() {
       extraJsonLd={faqJsonLd}
     >
       <div className="space-y-6">
+        <p className="text-sm text-muted-foreground">
+          Last updated: <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_LABEL}</time>
+        </p>
+
         <div className="rounded-2xl border border-ember/30 bg-ember/5 p-6">
           <p className="text-sm text-muted-foreground">
             <strong className="text-foreground">Is Airbnb legal in Goa? Yes, but only for registered properties.</strong> Any
@@ -66,6 +74,16 @@ export default function IsAirbnbLegalInGoa() {
             removed, and the department has warned unregistered operators of closure and legal action. For guests, booking an
             Airbnb in Goa is completely legal.
           </p>
+        </div>
+
+        <div className="rounded-2xl border border-border bg-card p-6">
+          <h2 className="font-display text-lg text-foreground mb-3">At a glance</h2>
+          <ul className="list-disc pl-6 space-y-1 text-sm text-muted-foreground">
+            <li>Hosts: legal if registered with the Goa Department of Tourism (Category D for homestays, B&amp;Bs, villas and apartments).</li>
+            <li>Listings: the registration number must be shown on the listing since the 13 January 2026 order.</li>
+            <li>Guests: booking an Airbnb in Goa is legal; the duty sits with the host.</li>
+            <li>Ongoing: monthly TIME filing (Form XI), Form C for foreign guests, GST above ₹20 lakh a year.</li>
+          </ul>
         </div>
 
         <p>
@@ -182,7 +200,28 @@ export default function IsAirbnbLegalInGoa() {
           . If you're a guest, check for the registration number and book through a platform that holds your payment until
           check-in.
         </p>
-        <p className="text-sm text-muted-foreground">This page explains the rules as published. It isn't legal advice.</p>
+
+        <h2 className="font-display text-2xl text-foreground mt-8">Official sources</h2>
+        <p>Rules and notices change, so confirm the current position with the official sites:</p>
+        <ul className="list-disc pl-6 space-y-2">
+          <li>
+            <a href="https://goaonline.gov.in" target="_blank" rel="noopener noreferrer" className={ext}>
+              Goa Online portal
+            </a>{" "}
+            - where the tourism registration application is filed.
+          </li>
+          <li>
+            <a href="https://goatourism.gov.in" target="_blank" rel="noopener noreferrer" className={ext}>
+              Goa Department of Tourism
+            </a>{" "}
+            - notices, orders and contact details.
+          </li>
+        </ul>
+
+        <p className="text-sm text-muted-foreground">
+          This page explains the rules as published. It isn't legal advice. Last reviewed:{" "}
+          <time dateTime={LAST_UPDATED_ISO}>{LAST_UPDATED_LABEL}</time>.
+        </p>
       </div>
 
       <div className="border-t border-border mt-16 pt-12">
