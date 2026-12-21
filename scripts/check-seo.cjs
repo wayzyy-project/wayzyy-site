@@ -3,6 +3,7 @@
 // Also: every sitemap URL has a built page, and none canonicalises to the homepage by mistake.
 // Also: pages mapped in docs/chatgpt-queries.md should carry their query's words in <title> and <h1>
 // (warning by default; failure with SEO_STRICT=1; seed rows are skipped unless CHECK_SEED=1).
+// Also: blog titles in src/lib/blogPosts.ts should start with the slug's primary keyword (warning only, never fails).
 // Also (opt-in, CHECK_OUTBOUND=1): external links on /blog pages are requested to find dead links,
 // redirects to another site or a site root, parked domains and "closed" pages. Warnings by default;
 // OUTBOUND_STRICT=1 makes dead links fail the run.
@@ -90,6 +91,30 @@ if (fs.existsSync(queryMap)) {
   console.log(`Query alignment: ${mapped} mapped page(s) checked.`);
   if (strict) problems.push(...warnings);
   else if (warnings.length) console.warn(`Query alignment warnings (set SEO_STRICT=1 to fail):\n${warnings.join('\n')}`);
+}
+
+// Keyword-first titles: warning only (some titles are intentionally editorial), never added to `problems`.
+const blogPostsFile = path.resolve(__dirname, '..', 'src', 'lib', 'blogPosts.ts');
+if (fs.existsSync(blogPostsFile)) {
+  const KW_STOP = new Set(['a', 'an', 'the', 'is', 'in', 'of', 'to', 'for', 'and', 'or', 'on', 'at', 'with', 'how', 'what', 'vs']);
+  const sig = (s) => s.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t && !KW_STOP.has(t));
+  const titleWarnings = [];
+  let checkedTitles = 0;
+  for (const block of fs.readFileSync(blogPostsFile, 'utf8').match(/\{[^{}]*\}/g) || []) {
+    const slug = (block.match(/\bslug:\s*["'`]([^"'`]+)["'`]/) || [])[1];
+    const title = (block.match(/\btitle:\s*"([^"]+)"/) || block.match(/\btitle:\s*'([^']+)'/) || block.match(/\btitle:\s*`([^`]+)`/) || [])[1];
+    if (!slug || !title) continue;
+    checkedTitles++;
+    const want = sig(slug).slice(0, 2);
+    const got = sig(title).slice(0, 2);
+    if (want.length && want.join(' ') !== got.join(' ')) {
+      titleWarnings.push(`${slug}: title "${title}" does not start with "${want.join(' ')}"`);
+    }
+  }
+  console.log(`Keyword-first titles: ${checkedTitles} blog title(s) checked.`);
+  if (titleWarnings.length) {
+    console.warn(`Title keyword warnings (informational only, never fails):\n${titleWarnings.join('\n')}`);
+  }
 }
 
 console.log(`Checked ${Object.keys(pages).length} pages.`);
