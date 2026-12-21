@@ -51,6 +51,18 @@ export function BlogLayout(props: BlogLayoutProps) {
   const modifiedDate = props.modifiedDate || post?.modifiedDate;
   const { children, extraJsonLd } = props;
 
+  const canonicalUrl = `https://wayzyy.com${path}`;
+  const linkedInShareHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalUrl)}`;
+  const handleLinkedInShare = () => {
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === "function") {
+      gtag("event", "share_linkedin", {
+        slug: path.replace(/^\/blog\//, "").replace(/\/$/, ""),
+        page_path: path,
+      });
+    }
+  };
+
 
   const schemas = [
     {
@@ -142,6 +154,17 @@ export function BlogLayout(props: BlogLayoutProps) {
         </div>
 
         <div className="container max-w-3xl pt-10">
+          <p className="mb-4 text-sm">
+            <a
+              href={linkedInShareHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleLinkedInShare}
+              className="font-semibold text-ember underline underline-offset-4"
+            >
+              Share on LinkedIn
+            </a>
+          </p>
           <img
             src={heroImage}
             alt={heroImageAlt}
