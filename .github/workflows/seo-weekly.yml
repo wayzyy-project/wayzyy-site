@@ -1,0 +1,25 @@
+name: SEO weekly report
+
+on:
+  schedule:
+    - cron: '30 3 * * 1' # Mondays 09:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/seo-weekly.mjs
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          GSC_SITE: https://wayzyy.com/ # URL-prefix property: Search Console cannot add new service accounts to the domain property
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
