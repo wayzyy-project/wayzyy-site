@@ -21,4 +21,5 @@ jobs:
       - run: node scripts/seo-weekly.mjs
         env:
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          GSC_SITE: https://wayzyy.com/ # URL-prefix property: Search Console cannot add new service accounts to the domain property
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
