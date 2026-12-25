@@ -1,28 +1,17 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Mail, Lock, User, Phone, Eye, EyeOff, Loader2, ArrowRight, ArrowLeft, BookOpen
+  Mail, Lock, User, Phone, Eye, EyeOff, Loader2, ArrowRight
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/lib/supabase";
 import { TextEffect } from "@/components/core/text-effect";
-import { ImageComparison, ImageComparisonBase, ImageComparisonImage } from "@/components/core/image-comparison";
-import { Tilt } from "@/components/core/tilt";
-import { blogPosts } from "@/lib/blogPosts";
 
-import hostBg1 from "@/assets/goa-cinematic/sunset-host.webp"; // login - sunset
-import hostBg2 from "@/assets/goa-cinematic/sunrise-host.webp"; // signup - sunrise
+import hostBg1 from "@/assets/goa-cinematic/sunset-host.webp";
 
 type ViewState = "landing" | "login" | "signup";
-
-// Latest published post - used on the login view.
-const latestPost = blogPosts[blogPosts.length - 1];
-// A host-economics-focused post - used on the signup view.
-const hostFocusedPost =
-  blogPosts.find((p) => p.slug === "how-much-can-you-earn-vacation-rental-goa") ?? blogPosts[0];
 
 export function HostAuthExperience() {
   const { signIn, signUp, signInWithGoogle, resetPassword } = useAuth();
@@ -148,9 +137,6 @@ export function HostAuthExperience() {
     }
   };
 
-  const activeBlogPost = view === "signup" ? hostFocusedPost : latestPost;
-  const blogCardLabel = view === "signup" ? "For hosts" : "Latest read";
-
   return (
     <>
       {/* Import Dancing Script for signature Welcome title */}
@@ -163,14 +149,11 @@ export function HostAuthExperience() {
         <div className="relative flex h-full w-full">
           {/* ══════════════════ Background image panel (wipe-transitions between bg1/bg2) - full-bleed ══════════════════ */}
           <div className="absolute inset-0">
-            <ImageComparison value={view === "signup" ? "signup" : "login"} className="h-full w-full" duration={0.65}>
-              <ImageComparisonBase src={hostBg1} alt="Wayzyy host - Goa coastline at sunset" />
-              <ImageComparisonImage
-                src={hostBg2}
-                alt="Wayzyy host - Goa coastline at sunrise"
-                showWhen="signup"
-              />
-            </ImageComparison>
+            <img
+              src={hostBg1}
+              alt="Wayzyy host - Goa coastline at sunset"
+              className="h-full w-full object-cover"
+            />
             {/* Dark cinematic wash so text stays readable against a real photo background */}
             <div className="absolute inset-0 bg-black/40" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20" />
@@ -185,13 +168,6 @@ export function HostAuthExperience() {
                 wayzyy <span className="text-ember font-semibold text-xs ml-1">HOST</span>
               </span>
             </div>
-
-            <Link
-              to="/"
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium shadow-lg shadow-black/5 bg-white/80 backdrop-blur-md text-slate-700 hover:bg-white/95 hover:text-slate-900 transition-all"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to main site
-            </Link>
           </div>
 
           {/* ══════════════════ Main Content Container ══════════════════ */}
@@ -200,21 +176,16 @@ export function HostAuthExperience() {
               {/* ================= STAGE 1: LANDING SCREEN ================= */}
               {view === "landing" && (
                 <div className="liquid-glass flex flex-col items-center text-center space-y-7 rounded-3xl border border-white/20 bg-black/40 backdrop-blur-2xl px-8 py-12 shadow-2xl shadow-black/20">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-ember/10 px-4 py-1.5 text-xs font-bold text-ember">
-                    <img src="/favicon.svg" alt="Wayzyy" className="h-4 w-4 rounded-full object-cover" />
-                    <span>Wayzyy Host Portal</span>
-                  </div>
-
                   <div className="space-y-3">
                     <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                      Host Smarter. Grow Faster.
+                      Host on Wayzyy. Flat fee, no commission.
                     </h1>
                     <p className="text-sm text-white/70 font-medium max-w-sm mx-auto leading-relaxed">
                       Manage bookings, guests, pricing and payouts from one beautiful dashboard.
                     </p>
                   </div>
 
-                  <div className="flex flex-row items-center justify-center gap-3 w-full max-w-xs mx-auto pt-2">
+                  <div className="flex flex-col items-center justify-center gap-3 w-full max-w-xs mx-auto pt-2">
                     <button
                       type="button"
                       onClick={() => switchView("login")}
@@ -228,7 +199,7 @@ export function HostAuthExperience() {
                       onClick={() => switchView("signup")}
                       className="flex-1 h-11 px-3 rounded-full bg-white/70 hover:bg-white text-slate-800 font-bold text-xs tracking-wider uppercase shadow-md shadow-black/5 hover:-translate-y-0.5 active:scale-[0.97] active:translate-y-0 transition-[transform,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer whitespace-nowrap"
                     >
-                      CREATE ACCOUNT
+                      CREATE HOST ACCOUNT
                     </button>
                   </div>
                 </div>
@@ -240,7 +211,7 @@ export function HostAuthExperience() {
                   <div className="space-y-1.5">
                     <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
                       <TextEffect key={view} per="char" preset="fade">
-                        {view === "login" ? "Welcome back, host" : "Join Wayzyy, host"}
+                        {view === "login" ? "Log in to your host account" : "Create your host account"}
                       </TextEffect>
                     </h1>
                     <p className="text-xs font-semibold tracking-wide uppercase text-white/70">
@@ -404,7 +375,7 @@ export function HostAuthExperience() {
                         ) : view === "login" ? (
                           "LOG IN"
                         ) : (
-                          "REGISTER NOW"
+                          "CREATE HOST ACCOUNT"
                         )}
                       </button>
                     </div>
@@ -441,7 +412,7 @@ export function HostAuthExperience() {
                         className="text-xs font-semibold text-white/70 hover:text-white active:scale-[0.97] transition-[color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] px-4 py-1.5 cursor-pointer"
                       >
                         {view === "login" ? (
-                          <>Don't have account? <span className="text-ember underline font-bold">Register Now</span></>
+                          <>New host? <span className="text-ember underline font-bold">Create host account</span></>
                         ) : (
                           <>Already have an account? <span className="text-ember underline font-bold">Log In</span></>
                         )}
@@ -451,44 +422,6 @@ export function HostAuthExperience() {
                 </div>
               )}
 
-              {/* ══════════════════ Bottom-left blog tilt card - fixed to the viewport so it's always fully visible ══════════════════ */}
-              {(view === "login" || view === "signup") && (
-                <div className="hidden md:block fixed bottom-6 left-6 z-20 w-56">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeBlogPost.slug}
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -16 }}
-                      transition={{ duration: 0.35, ease: "easeOut" }}
-                    >
-                      <Tilt rotationFactor={7} isReverse springConfig={{ stiffness: 260, damping: 24 }}>
-                        <Link
-                          to={`/blog/${activeBlogPost.slug}`}
-                          className="block overflow-hidden rounded-2xl bg-white/85 backdrop-blur-md shadow-xl shadow-black/10 hover:shadow-2xl transition-shadow"
-                        >
-                          <div className="relative h-24 w-full overflow-hidden">
-                            <img
-                              src={activeBlogPost.heroImage}
-                              alt={activeBlogPost.title}
-                              className="h-full w-full object-cover"
-                            />
-                            <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ember shadow-sm">
-                              <BookOpen className="h-3 w-3" /> {blogCardLabel}
-                            </span>
-                          </div>
-                          <div className="p-3">
-                            <h3 className="line-clamp-2 text-xs font-bold leading-snug text-slate-900">
-                              {activeBlogPost.title}
-                            </h3>
-                            <p className="mt-1 text-[10px] font-medium text-slate-500">{activeBlogPost.readTime}</p>
-                          </div>
-                        </Link>
-                      </Tilt>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              )}
             </div>
           </div>
         </div>
