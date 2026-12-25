@@ -112,6 +112,13 @@ export function HeroDualPOV() {
           <div className="mx-auto -mt-1 h-1 w-8 rounded-full bg-foreground/20 blur-[2px] sm:-mt-2 sm:h-2 sm:w-16 sm:blur-[3px]" />
         </motion.div>
 
+        {/* plain what-it-is-and-why subline: static, not tied to scroll */}
+        <div className="pointer-events-none absolute inset-x-0 top-24 z-20 flex justify-center px-4">
+          <p className="rounded-full border border-border bg-background/80 px-4 py-1.5 text-center text-xs font-medium text-foreground backdrop-blur sm:text-sm">
+            Flat-fee hosting, no hidden fees for guests.
+          </p>
+        </div>
+
         {/* scroll cue */}
         <div className="absolute inset-x-0 bottom-6 flex justify-center">
           <motion.div
