@@ -22,15 +22,15 @@ export function WaitlistSection() {
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="font-display text-4xl leading-[1.04] text-foreground sm:text-6xl text-balance">
-                Be the first to walk through{" "}
-                <span className="italic text-ember">the door.</span>
+                Get early access.{" "}
+                <span className="italic text-ember">Free for travelers.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">
-                Two lists. One for travelers who want stays without the small
-                print. One for hosts ready for a fair subscription model.
-                Join early — referral discounts go live for the first wave.
+                Travelers get verified stays with no hidden fees. Hosts pay a
+                flat monthly fee instead of a cut of every booking. Enter your
+                email to join the list.
               </p>
             </Reveal>
           </div>
