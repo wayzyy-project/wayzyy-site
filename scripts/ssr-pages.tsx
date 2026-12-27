@@ -93,6 +93,11 @@ import BestAirbnbAlternativesIndia from "@/pages/blog/BestAirbnbAlternativesIndi
 import LongWeekends2027India from "@/pages/blog/LongWeekends2027India";
 import AirbnbHostingIndia2027Checklist from "@/pages/blog/AirbnbHostingIndia2027Checklist";
 import IndiaShortTermRentalTrends2027 from "@/pages/blog/IndiaShortTermRentalTrends2027";
+import IsAirbnbLegalInDelhi from "@/pages/blog/IsAirbnbLegalInDelhi";
+import HostCancelledBookingRefundRightsIndia from "@/pages/blog/HostCancelledBookingRefundRightsIndia";
+import IncomeTaxAirbnbHostsIndia from "@/pages/blog/IncomeTaxAirbnbHostsIndia";
+import FireSafetyHomestayHostsIndia from "@/pages/blog/FireSafetyHomestayHostsIndia";
+import RemoveOneStarReviewAirbnb from "@/pages/blog/RemoveOneStarReviewAirbnb";
 import HowMuchDoAirbnbHostsEarnIndia from "@/pages/blog/HowMuchDoAirbnbHostsEarnIndia";
 import IdProofForHotelCheckInIndia from "@/pages/blog/IdProofForHotelCheckInIndia";
 import AirbnbPricingUpdate15PercentFee from "@/pages/blog/AirbnbPricingUpdate15PercentFee";
@@ -239,6 +244,11 @@ const routes: Record<string, React.ComponentType> = {
   "/blog/long-weekends-2027-india": LongWeekends2027India,
   "/blog/airbnb-hosting-india-2027-checklist": AirbnbHostingIndia2027Checklist,
   "/blog/india-short-term-rental-trends-2027": IndiaShortTermRentalTrends2027,
+  "/blog/is-airbnb-legal-in-delhi": IsAirbnbLegalInDelhi,
+  "/blog/host-cancelled-booking-refund-rights-india": HostCancelledBookingRefundRightsIndia,
+  "/blog/income-tax-airbnb-hosts-india": IncomeTaxAirbnbHostsIndia,
+  "/blog/fire-safety-homestay-airbnb-hosts-india": FireSafetyHomestayHostsIndia,
+  "/blog/remove-1-star-review-airbnb": RemoveOneStarReviewAirbnb,
   "/blog/how-much-do-airbnb-hosts-earn-india": HowMuchDoAirbnbHostsEarnIndia,
   "/blog/id-proof-for-hotel-check-in-india": IdProofForHotelCheckInIndia,
 };

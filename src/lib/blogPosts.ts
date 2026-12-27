@@ -15,6 +15,66 @@ export interface BlogPostMeta {
 
 export const blogPosts: BlogPostMeta[] = [
   {
+    slug: "is-airbnb-legal-in-delhi",
+    title: "Is Airbnb Legal in Delhi? B&B Rules After the 2026 Repeal",
+    description:
+      "Delhi withdrew its B&B scheme after the Malviya Nagar fire, repealed the 2007 law and is still drafting a new policy. What hosts and guests can do now, with the fire, floor and Form C rules.",
+    metaTitle: "Is Airbnb Legal in Delhi? B&B Rules After the Repeal",
+    metaDescription:
+      "Delhi's B&B law was repealed in 2026 and the new policy is still a draft. What hosts and guests can do now, with fire and Form C rules.",
+    heroImage: "/blog/is-airbnb-legal-in-delhi.webp",
+    publishedDate: "2026-12-27",
+    readTime: "6 Min Read",
+  },
+  {
+    slug: "host-cancelled-booking-refund-rights-india",
+    title: "Host Cancelled Your Booking in India? Your Refund Rights and How to Claim",
+    description:
+      "The five steps from platform complaint to consumer commission, the 48-hour and one-month grievance rules, helpline 1915, and the Chandigarh order that made Airbnb refund a guest with interest.",
+    metaTitle: "Host Cancelled Your Booking? Refund Rights in India",
+    metaDescription:
+      "Host or platform cancelled your stay in India? How to claim a refund: grievance officer, helpline 1915 and consumer commission, with cases.",
+    heroImage: "/blog/host-cancelled-booking-refund-rights-india.webp",
+    publishedDate: "2026-12-27",
+    readTime: "6 Min Read",
+  },
+  {
+    slug: "income-tax-airbnb-hosts-india",
+    title: "Income Tax on Airbnb and Homestay Income in India (Tax Year 2026-27)",
+    description:
+      "House property or business income, how the new tax year works under the Income-tax Act 2025, the 0.1% TDS credit, advance tax dates and the mistakes hosts make when they file.",
+    metaTitle: "Income Tax on Airbnb Income in India (Tax Year 2026-27)",
+    metaDescription:
+      "How Airbnb and homestay income is taxed in India under the Income-tax Act 2025: house property vs business, TDS, advance tax and ITR dates.",
+    heroImage: "/blog/income-tax-airbnb-hosts-india.webp",
+    publishedDate: "2026-12-27",
+    readTime: "7 Min Read",
+  },
+  {
+    slug: "fire-safety-homestay-airbnb-hosts-india",
+    title: "Fire Safety Rules for Homestays and Airbnb Hosts in India (2027)",
+    description:
+      "What the Malviya Nagar fire changed: Delhi's fire certificate thresholds, the guest house floor ban, Dehradun's cancelled registrations, and a practical fire safety checklist for hosts.",
+    metaTitle: "Fire Safety Rules for Airbnb & Homestays in India 2027",
+    metaDescription:
+      "Fire NOC rules for homestays and Airbnb hosts in India after the 2026 Delhi B&B fire: height thresholds, MCD orders and a host checklist.",
+    heroImage: "/blog/fire-safety-homestay-airbnb-hosts-india.webp",
+    publishedDate: "2026-12-27",
+    readTime: "6 Min Read",
+  },
+  {
+    slug: "remove-1-star-review-airbnb",
+    title: "How to Remove a 1-Star Review on Airbnb: What Works and What Doesn't (2027)",
+    description:
+      "When Airbnb will remove a review, the evidence to attach, the two-request limit, how to reply publicly, what one 1-star review does to your average, and what never to do.",
+    metaTitle: "How to Remove a 1-Star Airbnb Review (2027 Guide)",
+    metaDescription:
+      "Can Airbnb remove a 1-star review? Only if it breaks the Reviews Policy. When it will, how to request it, what evidence to attach and how to reply.",
+    heroImage: "/blog/remove-1-star-review-airbnb.webp",
+    publishedDate: "2026-12-27",
+    readTime: "6 Min Read",
+  },
+  {
     slug: "india-short-term-rental-trends-2027",
     title: "India's Short-Term Rental Market in 2027: 8 Trends Hosts and Travellers Should Know",
     description:

@@ -117,6 +117,11 @@ const BestAirbnbAlternativesIndia = lazy(() => import("./pages/blog/BestAirbnbAl
 const LongWeekends2027India = lazy(() => import("./pages/blog/LongWeekends2027India"));
 const AirbnbHostingIndia2027Checklist = lazy(() => import("./pages/blog/AirbnbHostingIndia2027Checklist"));
 const IndiaShortTermRentalTrends2027 = lazy(() => import("./pages/blog/IndiaShortTermRentalTrends2027"));
+const IsAirbnbLegalInDelhi = lazy(() => import("./pages/blog/IsAirbnbLegalInDelhi"));
+const HostCancelledBookingRefundRightsIndia = lazy(() => import("./pages/blog/HostCancelledBookingRefundRightsIndia"));
+const IncomeTaxAirbnbHostsIndia = lazy(() => import("./pages/blog/IncomeTaxAirbnbHostsIndia"));
+const FireSafetyHomestayHostsIndia = lazy(() => import("./pages/blog/FireSafetyHomestayHostsIndia"));
+const RemoveOneStarReviewAirbnb = lazy(() => import("./pages/blog/RemoveOneStarReviewAirbnb"));
 const HowMuchDoAirbnbHostsEarnIndia = lazy(() => import("./pages/blog/HowMuchDoAirbnbHostsEarnIndia"));
 const IdProofForHotelCheckInIndia = lazy(() => import("./pages/blog/IdProofForHotelCheckInIndia"));
 const AirbnbPricingUpdate15PercentFee = lazy(() => import("./pages/blog/AirbnbPricingUpdate15PercentFee"));
@@ -340,6 +345,11 @@ const App = () => (
               <Route path="/blog/long-weekends-2027-india" element={<LongWeekends2027India />} />
               <Route path="/blog/airbnb-hosting-india-2027-checklist" element={<AirbnbHostingIndia2027Checklist />} />
               <Route path="/blog/india-short-term-rental-trends-2027" element={<IndiaShortTermRentalTrends2027 />} />
+              <Route path="/blog/is-airbnb-legal-in-delhi" element={<IsAirbnbLegalInDelhi />} />
+              <Route path="/blog/host-cancelled-booking-refund-rights-india" element={<HostCancelledBookingRefundRightsIndia />} />
+              <Route path="/blog/income-tax-airbnb-hosts-india" element={<IncomeTaxAirbnbHostsIndia />} />
+              <Route path="/blog/fire-safety-homestay-airbnb-hosts-india" element={<FireSafetyHomestayHostsIndia />} />
+              <Route path="/blog/remove-1-star-review-airbnb" element={<RemoveOneStarReviewAirbnb />} />
               <Route path="/blog/how-much-do-airbnb-hosts-earn-india" element={<HowMuchDoAirbnbHostsEarnIndia />} />
               <Route path="/blog/id-proof-for-hotel-check-in-india" element={<IdProofForHotelCheckInIndia />} />
               <Route path="/airbnb-alternative" element={<AirbnbAlternativeLanding />} />
