@@ -127,6 +127,7 @@ const AirbnbAlternativeLanding = lazy(() => import("./pages/AirbnbAlternativeLan
 const WhatIsWayzyy = lazy(() => import("./pages/WhatIsWayzyy"));
 const About = lazy(() => import("./pages/About"));
 const Careers = lazy(() => import("./pages/Careers"));
+const Shoot = lazy(() => import("./pages/Shoot"));
 const StayAssistant = lazy(() => import("./pages/StayAssistant"));
 
 
@@ -346,6 +347,7 @@ const App = () => (
               <Route path="/about" element={<Index />} />
               <Route path="/about/team" element={<About />} />
               <Route path="/careers" element={<Careers />} />
+              <Route path="/shoot" element={<Shoot />} />
               <Route path="/chat" element={<StayAssistant />} />
               <Route path="/experience" element={<ExperienceGoa />} />
               <Route path="/waitlist" element={<WaitlistChooser />} />

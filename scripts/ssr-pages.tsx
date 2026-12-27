@@ -16,6 +16,7 @@ import PolicyDocPage from "@/pages/PolicyDocPage";
 import EarningsCalculator from "@/pages/EarningsCalculator";
 import About from "@/pages/About";
 import Careers from "@/pages/Careers";
+import Shoot from "@/pages/Shoot";
 import GoaHostComplianceChecklist from "@/pages/GoaHostComplianceChecklist";
 import { AREA_GUIDES, TRIP_GUIDES } from "@/data/areaGuides";
 
@@ -158,6 +159,7 @@ const routes: Record<string, React.ComponentType> = {
   "/about": Index,
   "/about/team": About,
   "/careers": Careers,
+  "/shoot": Shoot,
   "/goa-host-compliance-checklist": GoaHostComplianceChecklist,
 
   "/blog": BlogIndex,

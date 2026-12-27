@@ -131,6 +131,20 @@ const routes = [
     }
   },
   {
+    path: '/shoot',
+    title: 'Come shoot with Wayzyy: join our next content party',
+    description: 'We travel with a team to a BnB, shoot content, then go out for a cool dinner and exchange more ideas. Fill the form to join the next one.',
+    ogType: 'website',
+    ogImage: '/og-image.png',
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Come shoot with Wayzyy",
+      "url": "https://wayzyy.com/shoot",
+      "publisher": { "@type": "Organization", "name": "Wayzyy" }
+    }
+  },
+  {
     path: '/links',
     title: 'Wayzyy — all our links in one place',
     description: 'Every Wayzyy link in one place: our socials, how to reach a real person, and the app.',
