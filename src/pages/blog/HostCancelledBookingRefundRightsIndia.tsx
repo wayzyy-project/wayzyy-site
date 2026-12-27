@@ -137,8 +137,9 @@ export default function HostCancelledBookingRefundRightsIndia() {
           <li>Confirm check-in details with the host a day before you travel.</li>
         </ul>
         <p>
-          On Wayzyy, payments are held in escrow until check-in. If a host can't be reached within an hour of check-in, the
-          booking is refunded automatically and the guest gets a ₹500 credit. Mismatch claims are handled within two hours.
+          On Wayzyy, payments are held in escrow until check-in. If a host can't be reached at check-in,
+          alert support@wayzyy.com. If they're still unreachable after an hour, you're refunded in full and get a ₹500 credit.
+          If the property doesn't match the listing, you must file a claim within two hours of check-in.
           That is our own policy, and you should compare it with other platforms. Our guide to{" "}
           <Link to="/blog/how-to-book-verified-stay-in-goa" className={ext}>
             booking a verified stay in Goa
